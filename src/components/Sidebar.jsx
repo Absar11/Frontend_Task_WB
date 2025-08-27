@@ -1,10 +1,8 @@
 import { useState } from "react";
 
 export default function Sidebar({ categories = [], onFilterChange }) {
-
   const [selectedCatBlue, setSelectedCatBlue] = useState("");
   const [priceBlue, setPriceBlue] = useState(200);
-
 
   const [selectedCatWhite, setSelectedCatWhite] = useState("");
   const [priceWhite, setPriceWhite] = useState(5000);
@@ -49,7 +47,6 @@ export default function Sidebar({ categories = [], onFilterChange }) {
       onFilterChange({ section: "category", category: "", maxPrice: 5000 });
   }
 
-
   function CategoryRadios({ selectedCat, onChange, accentClass, name }) {
     return (
       <div className="flex flex-col space-y-2 mt-2">
@@ -82,9 +79,9 @@ export default function Sidebar({ categories = [], onFilterChange }) {
   }
 
   return (
-    <aside className="space-y-8">
+    <aside className="flex flex-col md:w-72 w-full space-y-6">
       {/* Blue Filters Panel */}
-      <div className="bg-blue-600 text-white p-5 rounded-xl shadow-lg w-72">
+      <div className="bg-blue-600 text-white p-5 rounded-xl shadow-lg w-full">
         <div className="flex justify-between items-center mb-4">
           <h2 className="text-lg font-bold">Filters</h2>
           <button
@@ -120,7 +117,7 @@ export default function Sidebar({ categories = [], onFilterChange }) {
       </div>
 
       {/* White Category Panel */}
-      <div className="bg-white p-5 rounded-xl shadow border w-72">
+      <div className="bg-white p-5 rounded-xl shadow border w-full">
         <div className="flex justify-between items-center mb-4">
           <h2 className="text-lg font-bold text-gray-800">Category</h2>
           <button
